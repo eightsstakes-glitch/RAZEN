@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --bg: #050505;
+    --surface: #0f0f0f;
+    --text: #f4f1ea;
+    --muted: #8f8f8f;
+    --border: #1f1f1f;
+    --accent: #d97706;
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.9) 1px, transparent 1px),
+        radial-gradient(circle at 70% 10%, rgba(255,255,255,.7) 1px, transparent 1px),
+        radial-gradient(circle at 30% 80%, rgba(255,255,255,.5) 1px, transparent 1px),
+        radial-gradient(circle at 90% 60%, rgba(255,255,255,.8) 1px, transparent 1px),
+        radial-gradient(circle at 50% 40%, rgba(255,255,255,.6) 1px, transparent 1px);
+
+    background-size: 500px 500px;
+
+    animation: starsMove 120s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .03;
+    pointer-events: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 2rem 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 110px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.issues-hero {
+    padding: 8rem 8% 4rem;
+}
+
+.section-label {
+    display: inline-block;
+
+    color: var(--accent);
+
+    font-size: .8rem;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-bottom: 1rem;
+}
+
+.issues-hero h1 {
+    font-size: 6rem;
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    line-height: .9;
+
+    margin-bottom: 1rem;
+}
+
+.issues-hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* =========================
+   ISSUES GRID
+========================= */
+
+.issues-grid {
+    padding: 2rem 8% 6rem;
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, 320px);
+
+    justify-content: center;
+
+    gap: 3rem;
+}
+
+.issue-card {
+    width: 320px;
+
+    text-decoration: none;
+    color: var(--text);
+
+    transition: .4s;
+}
+
+.issue-card:hover {
+    transform: translateY(-10px);
+}
+
+.issue-card img {
+    width: 100%;
+    display: block;
+
+    border: 1px solid var(--border);
+
+    transition: .4s;
+
+    box-shadow:
+        0 0 40px rgba(217,119,6,.08);
+}
+
+.issue-card:hover img {
+    box-shadow:
+        0 0 50px rgba(217,119,6,.18);
+}
+
+/* =========================
+   ISSUE INFO
+========================= */
+
+.issue-info {
+    margin-top: 1.2rem;
+}
+
+.issue-info span {
+    color: var(--accent);
+
+    font-size: .85rem;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.issue-info h2 {
+    margin-top: .5rem;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    padding: 4rem 8%;
+}
+
+footer p:first-child {
+    margin-bottom: .5rem;
+    font-weight: 600;
+}
+
+footer p:last-child {
+    color: var(--muted);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .issues-hero h1 {
+        font-size: 4.5rem;
+    }
+
+    .issues-grid {
+        gap: 2rem;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .logo img {
+        height: 80px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .issues-hero {
+        padding-top: 4rem;
+    }
+
+    .issues-hero h1 {
+        font-size: 3rem;
+        letter-spacing: -2px;
+    }
+
+    .issues-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .issue-card {
+        width: min(320px, 100%);
+    }
+}
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 480px) {
+
+    .issues-hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .issue-info h2 {
+        font-size: 1.2rem;
+    }
+}

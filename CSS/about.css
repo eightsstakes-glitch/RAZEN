@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --bg: #050505;
+    --surface: #0f0f0f;
+    --text: #f4f1ea;
+    --muted: #8f8f8f;
+    --border: #1f1f1f;
+    --accent: #d97706;
+}
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.9) 1px, transparent 1px),
+        radial-gradient(circle at 70% 10%, rgba(255,255,255,.7) 1px, transparent 1px),
+        radial-gradient(circle at 30% 80%, rgba(255,255,255,.5) 1px, transparent 1px),
+        radial-gradient(circle at 90% 60%, rgba(255,255,255,.8) 1px, transparent 1px),
+        radial-gradient(circle at 50% 40%, rgba(255,255,255,.6) 1px, transparent 1px);
+
+    background-size: 500px 500px;
+    animation: starsMove 120s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .03;
+    pointer-events: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 2rem 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 110px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* =========================
+   ABOUT HERO
+========================= */
+
+.about-hero {
+    padding: 8rem 8% 4rem;
+}
+
+.section-label {
+    display: inline-block;
+
+    color: var(--accent);
+
+    font-size: .8rem;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-bottom: 1rem;
+}
+
+.about-hero h1 {
+    font-size: 6rem;
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -4px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.about-content {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    padding: 2rem 8%;
+}
+
+.about-content p {
+    font-size: 1.15rem;
+    line-height: 2;
+    margin-bottom: 1.5rem;
+}
+
+.about-content strong {
+    color: var(--accent);
+}
+
+.welcome {
+    font-size: 1.4rem !important;
+    font-weight: 800;
+    color: var(--accent);
+    margin-top: 3rem;
+}
+
+/* =========================
+   DIVIDERS
+========================= */
+
+.divider {
+    padding: 3rem 8%;
+}
+
+.divider span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+/* =========================
+   INFO SECTIONS
+========================= */
+
+.info-section {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    padding: 2rem 8%;
+}
+
+.info-section h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+
+    margin-bottom: 2rem;
+
+    color: var(--accent);
+}
+
+.info-section p {
+    font-size: 1.1rem;
+    line-height: 2;
+    margin-bottom: 1rem;
+}
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote-section {
+    padding: 8rem 8%;
+    text-align: center;
+}
+
+blockquote {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -2px;
+
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid var(--border);
+
+    padding: 4rem 8%;
+
+    text-align: center;
+}
+
+footer p:first-child {
+    margin-bottom: .5rem;
+    font-weight: 600;
+}
+
+footer p:last-child {
+    color: var(--muted);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .about-hero h1 {
+        font-size: 4.5rem;
+    }
+
+    blockquote {
+        font-size: 3rem;
+    }
+
+    .info-section h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .logo img {
+        height: 80px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .about-hero {
+        padding-top: 4rem;
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+        letter-spacing: -2px;
+    }
+
+    .about-content p,
+    .info-section p {
+        font-size: 1rem;
+    }
+
+    .info-section h2 {
+        font-size: 2rem;
+    }
+
+    blockquote {
+        font-size: 2rem;
+    }
+}
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 480px) {
+
+    .about-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .info-section h2 {
+        font-size: 1.8rem;
+    }
+
+    blockquote {
+        font-size: 1.6rem;
+    }
+}
